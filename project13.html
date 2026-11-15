@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Project 13: Color Sensor</title>
+    <link rel="stylesheet" href="./project.css">
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="./index.html" class="active">Home</a>
+        </nav>
+    </header>
+
+    <div class="proj-container">
+
+        <h1 class="proj-header">Project Portfolio</h1>
+
+        <div class="proj-img-container">
+            <img src="./images/my_colorsensor.jpg" alt="Color sensor project with colored bricks and a sensor rig">
+        </div>
+
+        <h2 class="proj-header">Project 13: Color Sensor</h2>
+
+        <div class="proj-desc">
+            <p>This project uses a color sensor to recognize different colored blocks. The setup tests how the sensor reads a range of colors and responds based on what it detects.</p>
+        </div>
+
+        <div class="proj-code">
+            <h3>Python Code</h3>
+            <pre><code># Goal and boundary colors for the color-search robot
+GOAL_COLOR = color.GREEN
+BOUNDARY_COLOR = color.BLACK
+IGNORE_COLORS = []
+
+REWARD_GOAL = 10
+REWARD_BOUNDARY = -10
+REWARD_STEP = -1
+
+ALPHA = 0.5
+GAMMA = 0.9
+EPSILON = 0.1
+
+class QAgent:
+    def __init__(self, num_states, num_actions, alpha, gamma):
+        self.alpha = alpha
+        self.gamma = gamma
+        self.num_actions = num_actions
+        self.q = [[0.0] * num_actions for _ in range(num_states)]
+
+    def choose_action(self, state, epsilon):
+        if random.random() &lt; epsilon:
+            return random.randint(0, len(self.q[state]) - 1), True
+        return self.best_action(state), False
+
+    def learn(self, state, action, reward, next_state, done):
+        old = self.q[state][action]
+        if done:
+            best_next = 0.0
+        else:
+            best_next = max(self.q[next_state])
+        target = reward + self.gamma * best_next
+        new = old + self.alpha * (target - old)
+        self.q[state][action] = new
+        return old, best_next, new
+
+async def sweep(self, action):
+    motor.run(ARM_MOTOR_PORT, direction * MOTOR_DIRECTION * SWEEP_SPEED)
+    while time.ticks_diff(time.ticks_ms(), start_time) &lt; SWEEP_TIMEOUT_MS:
+        seen = self.read_color()
+        if seen != start_color and self.is_brick(seen):
+            if seen == candidate:
+                count += 1
+            else:
+                candidate = seen
+                count = 1
+            if count &gt;= CONFIRM_READINGS:
+                self.current = seen
+                result = "ok"
+                break
+        await runloop.sleep_ms(READING_GAP_MS)
+    motor.stop(ARM_MOTOR_PORT, stop=motor.BRAKE)
+    return result</code></pre>
+        </div>
+
+        <div class="proj-video-container">
+            <iframe src="https://www.youtube.com/embed/sr-L3leVYcE" title="Project 13 Color Sensor video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -89,15 +89,17 @@ body {
     margin: auto;
 }
 
-.proj-code pre:has(code), pre:has(code) {
+.proj-code pre,
+.proj-code pre code {
+    display: block;
     background-color: black;
     color: white;
     border-radius: 8px;
-    padding: 4px;
-}
-pre code, pre code {
-    white-space: pre-wrap;
-    word-wrap: break-word;
+    padding: 12px;
+    overflow-x: auto;
+    white-space: pre;
+    word-break: normal;
+    line-height: 1.5;
 }
 
 /* Optional block: a photo gallery grid. Use for pages with several  */
